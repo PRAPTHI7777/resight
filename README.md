@@ -1,9 +1,25 @@
 # ReSight
 
-ReSight is a vanilla HTML/CSS/JavaScript research-paper frontend backed by a
-FastAPI API, SQLAlchemy, and PostgreSQL. The API searches arXiv and optionally
-uses Gemini to summarize abstracts; the feed continues with labeled
-abstract-based summaries when Gemini is unavailable.
+**Recent arXiv papers, explained in plain language.**
+
+ReSight pulls the latest research from arXiv by topic and uses Gemini to
+summarize each abstract, so you can decide what's worth reading in full.
+
+🔗 **Live demo:** [https://teal-belekoy-21ea97.netlify.app/home]
+
+## Features
+- Browse recent papers by field (AI, robotics, neuroscience, computer vision, and more)
+- Gemini-generated plain-language summaries, with a labeled abstract-based fallback when Gemini is unavailable
+- Accounts: JWT auth, email OTP verification, password reset
+- Reading list, likes, and topic subscriptions
+- Scheduled email digests
+
+## Architecture
+Static frontend (Netlify) → FastAPI (Render) → PostgreSQL (Supabase)
+External: arXiv API, Gemini API, SMTP
+
+## Tech stack
+FastAPI, SQLAlchemy, PostgreSQL, vanilla JavaScript/HTML/CSS, Gemini API
 
 ## Requirements
 
@@ -108,14 +124,3 @@ $env:PYTHONDONTWRITEBYTECODE = "1"
 .\.venv\Scripts\python.exe -c "from pathlib import Path; files=[p for p in Path('backend').rglob('*.py') if '__pycache__' not in p.parts]; [compile(p.read_text(encoding='utf-8'), str(p), 'exec') for p in files]; print(f'Python syntax OK for {len(files)} source files')"
 ```
 
-## Known limitations and rotation notice
-
-- Startup creates missing SQLAlchemy tables but does not migrate existing
-  schemas. Use a reviewed migration process for future schema changes.
-- The current OTP storage is part of the existing user schema; deploys should
-  preserve that table and existing records.
-- A credential-shaped PostgreSQL URL is present in Git history. Treat it as
-  exposed and rotate the database credential immediately if it was ever valid.
-  Removing it from the latest source does not revoke historical copies.
-- A production frontend URL, database, SMTP account, Gemini key, hosting
-  configuration, and deployment validation have not been supplied or tested.
