@@ -86,6 +86,12 @@ async def handle_database_error(request: Request, error: SQLAlchemyError):
 def root():
     return {"message": "Welcome to the Articles API"}
 
+
+@fastapi_app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
 fastapi_app.include_router(articles.router)
 fastapi_app.include_router(auth.router)
 fastapi_app.include_router(bookmarks.router)

@@ -829,6 +829,12 @@ class ApiReliabilityTests(unittest.TestCase):
     def tearDown(self):
         main.fastapi_app.dependency_overrides.clear()
 
+    def test_health_endpoint_is_public_and_returns_ok(self):
+        response = self.client.get("/health")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"status": "ok"})
+
     def test_unhandled_server_error_includes_cors_headers(self):
         @main.fastapi_app.get("/_test/unhandled-error")
         def unhandled_error():
