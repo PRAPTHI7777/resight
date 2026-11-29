@@ -5,7 +5,7 @@
 ReSight pulls the latest research from arXiv by topic and uses Gemini to
 summarize each abstract, so you can decide what's worth reading in full.
 
-🔗 **Live demo:** [https://teal-belekoy-21ea97.netlify.app/home]
+🔗 **Live demo:** [teal-belekoy-21ea97.netlify.app](https://teal-belekoy-21ea97.netlify.app/home)
 
 ## Features
 - Browse recent papers by field (AI, robotics, neuroscience, computer vision, and more)
@@ -13,6 +13,13 @@ summarize each abstract, so you can decide what's worth reading in full.
 - Accounts: JWT auth, email OTP verification, password reset
 - Reading list, likes, and topic subscriptions
 - Scheduled email digests
+
+## Engineering highlights
+- Verification codes stored as HMAC-SHA256 digests, expiring after 5 minutes and invalidated after 5 wrong attempts
+- Digest scheduler guarded by a PostgreSQL advisory lock, so multiple workers can't send duplicate emails
+- Admin and manual-send endpoints protected by server-only tokens and disabled when unset
+- Graceful degradation: summaries fall back to labeled abstract-based text if Gemini is unavailable
+- Unit tests with mocked Gemini and email clients
 
 ## Architecture
 Static frontend (Netlify) → FastAPI (Render) → PostgreSQL (Supabase)
@@ -31,6 +38,13 @@ FastAPI, SQLAlchemy, PostgreSQL, vanilla JavaScript/HTML/CSS, Gemini API
   fallback summaries
 
 ## Backend setup
+
+For macOS/Linux, use `python3 -m venv .venv && source .venv/bin/activate`
+in place of the PowerShell commands above, and `.venv/bin/python` in place
+of `.\.venv\Scripts\python.exe`.
+
+A `GET /health` endpoint is available for uptime monitoring (used to keep
+the free-tier backend awake).
 
 From the repository root in PowerShell:
 
