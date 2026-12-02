@@ -25,41 +25,55 @@
     </header>
     <main>
         <section class="feed-intro">
-            <p class="eyebrow">THE RESEARCH DESK / OPEN INDEX</p>
-            <div class="feed-title-row"><h1>Follow the<br><em>question.</em></h1><p>A paper can be a doorway: into a new idea, a stubborn problem, or a field you’ve never visited. Start with a short read, then follow the source wherever it leads.</p></div>
-            <form id="searchForm" class="feed-controls" role="search">
-                <label class="feed-search-label" for="searchInput">Search papers</label>
-                <div class="search-field"><input id="searchInput" type="search" placeholder="e.g. language models, ocean sensors, computer vision"><button type="submit">Search <span aria-hidden="true">↗</span></button></div>
-                <div class="feed-filters">
-                    <label>FIELD
-                        <select id="categoryselect" class="category-select">
-                            <option value="All">All fields</option>
-                            <option value="Artificial Intelligence">Artificial intelligence</option>
-                            <option value="Neuroscience">Neuroscience</option>
-                            <option value="Robotics">Robotics</option>
-                            <option value="Computer Vision">Computer vision</option>
-                            <option value="Cybersecurity">Cybersecurity</option>
-                            <option value="Quantum Computing">Quantum computing</option>
-                            <option value="Software">Software</option>
-                            <option value="Energy Tech">Energy technology</option>
-                        </select>
-                    </label>
-                    <label>SORT
-                        <select id="sortSelect">
-                            <option value="relevance">Relevance</option>
-                            <option value="submittedDate">Newest first</option>
-                        </select>
-                    </label>
-                    <label>SHOW
-                        <select id="countSelect">
-                            <option value="5">5 papers</option>
-                            <option value="10" selected>10 papers</option>
-                            <option value="20">20 papers</option>
-                        </select>
-                    </label>
-                </div>
-            </form>
+            <figure class="front-image">
+                <img src="icons/resight-research-feature.jpg" alt="A 1936 archival photograph of a scientist working at a microscope">
+                <figcaption><span>ARCHIVE / 1936</span> A closer look at the natural world</figcaption>
+            </figure>
+            <div class="front-title">
+                <span class="front-brand-mark" aria-hidden="true">R<span>.</span></span>
+                <p class="eyebrow">THE RESEARCH DESK / OPEN INDEX</p>
+                <h1 aria-label="ReSight"><span>RESI</span><span class="title-offset">GHT</span></h1>
+                <p class="front-title-note">SCIENCE · TECHNOLOGY · IDEAS</p>
+            </div>
+            <aside class="front-research" aria-labelledby="openingPaperTitle" aria-busy="true">
+                <div class="front-rule"></div>
+                <h2 id="openingPaperTitle">Finding a current paper…</h2>
+                <p id="openingPaperAbstract" class="front-abstract">The research feed is loading.</p>
+                <a id="openingPaperSource" class="front-source" href="#" target="_blank" rel="noopener noreferrer" hidden>Read the source paper <span aria-hidden="true">↗</span></a>
+            </aside>
         </section>
+        <form id="searchForm" class="feed-controls feed-controls-band" role="search">
+            <label class="feed-search-label" for="searchInput">SEARCH THE INDEX</label>
+            <div class="search-field"><input id="searchInput" type="search" placeholder="Search papers…"><button type="submit">Search <span aria-hidden="true">↗</span></button></div>
+            <div class="feed-filters">
+                <label>FIELD
+                    <select id="categoryselect" class="category-select">
+                        <option value="All">All fields</option>
+                        <option value="Artificial Intelligence">Artificial intelligence</option>
+                        <option value="Neuroscience">Neuroscience</option>
+                        <option value="Robotics">Robotics</option>
+                        <option value="Computer Vision">Computer vision</option>
+                        <option value="Cybersecurity">Cybersecurity</option>
+                        <option value="Quantum Computing">Quantum computing</option>
+                        <option value="Software">Software</option>
+                        <option value="Energy Tech">Energy technology</option>
+                    </select>
+                </label>
+                <label>SORT
+                    <select id="sortSelect">
+                        <option value="relevance">Relevance</option>
+                        <option value="submittedDate">Newest first</option>
+                    </select>
+                </label>
+                <label>SHOW
+                    <select id="countSelect">
+                        <option value="5">5 papers</option>
+                        <option value="10" selected>10 papers</option>
+                        <option value="20">20 papers</option>
+                    </select>
+                </label>
+            </div>
+        </form>
         <section class="feed-results" aria-label="Research results">
             <div class="result-heading"><p id="feedMessage" role="status" aria-live="polite">Preparing the research desk…</p><span id="resultCount" class="result-count"></span></div>
             <section id="featuredSection" class="featured-section" aria-label="Featured paper" hidden>

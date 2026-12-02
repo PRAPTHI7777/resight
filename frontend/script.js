@@ -1,6 +1,10 @@
 const container = document.getElementById("recentPapers");
 const feedMessage = document.getElementById("feedMessage");
 const resultCount = document.getElementById("resultCount");
+const openingPaperTitle = document.getElementById("openingPaperTitle");
+const openingPaperAbstract = document.getElementById("openingPaperAbstract");
+const openingPaperSource = document.getElementById("openingPaperSource");
+const openingResearch = document.querySelector(".front-research");
 const searchQueries = {
     "All": "",
     "Artificial Intelligence": "artificial intelligence",
@@ -193,6 +197,15 @@ function renderPaperSections(papers) {
     recentSection.hidden = papers.length < 2;
     whySection.hidden = papers.length < 5;
     moreSection.hidden = papers.length < 6;
+
+    const openingPaper = papers[0];
+    openingPaperTitle.textContent = openingPaper?.title || "No featured paper found";
+    openingPaperAbstract.textContent = openingPaper
+        ? openingPaper.description || "The selected paper did not provide an abstract."
+        : "No paper is available for this search. Try another topic or field.";
+    openingPaperSource.hidden = !openingPaper?.link;
+    openingPaperSource.href = openingPaper?.link || "#";
+    openingResearch.setAttribute("aria-busy", "false");
 
     if (!papers.length) return;
 
